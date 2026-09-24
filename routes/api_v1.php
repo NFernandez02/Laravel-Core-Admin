@@ -58,7 +58,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update']);
     Route::post('/profile/two-factor/setup', [ProfileController::class, 'setup2FA']);
     Route::post('/profile/two-factor/confirm', [ProfileController::class, 'confirm2FA']);
-    Route::post('/profile/two-factor/disable', [ProfileController::class, 'delete2FA']);
+    Route::post('/profile/two-factor/disable', [ProfileController::class, 'disable2FA']);
 
     // PasswordController
     Route::put('/password', [PasswordController::class, 'update']);

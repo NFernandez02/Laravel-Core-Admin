@@ -263,9 +263,10 @@ async function saveProfile() {
     savingProfile.value = true
 
     try {
+        const response = await updateProfile(profileForm)
 
-        await updateProfile(profileForm)
-
+        avatarPreview.value = response.data.avatar_url
+        profileForm.avatar = null
     } finally {
         savingProfile.value = false
     }

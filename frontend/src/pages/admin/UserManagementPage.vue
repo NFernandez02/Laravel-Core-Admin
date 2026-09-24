@@ -162,8 +162,6 @@ const links = ref({})
 async function loadUsers(page = 1) {
     const data = await getUsers(page, search.value)
 
-    console.log(data)
-
     users.value = data.data
     pagination.value = data.meta
     links.value = data.links
@@ -231,14 +229,16 @@ async function handleEdit(userData) {
     }
 }
 
-async function handleDelete(user) {
-    if(!selectedUser.value) return
-
+async function handleDelete() {
+    const userId = selectedUser.value?.id
+    if(!userId) return
     deletingUser.value = true
 
     try {
-        await deleteUser(user.id)
+        await deleteUser(userId)
         loading.value = true
+        showDeleteModal.value = false
+        selectedUser.value = null
         await loadUsers(pagination.value.current_page)
     } finally {
         deletingUser.value = false

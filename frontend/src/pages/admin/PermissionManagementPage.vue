@@ -221,14 +221,17 @@ async function handleEdit(permissionData) {
     }
 }
 
-async function handleDelete(permission) {
-    if(!selectedPermission.value) return
+async function handleDelete() {
+    const permissionId = selectedPermission.value?.id
+    if(!permissionId) return
 
     deletingPermission.value = true
 
     try {
-        await deletePermission(permission.id)
+        await deletePermission(permissionId)
+        selectedPermission.value = null
         loading.value = true
+        showDeleteModal.value = false
         await loadPermissions(pagination.value.current_page)
     } catch (err) {
         alert(err.response?.data?.message ?? 'Delete failed.')

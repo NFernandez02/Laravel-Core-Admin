@@ -64,7 +64,7 @@
 
                             <tr v-for="log in logs" :key="log.id" class="border-t">
                                 <td class="p-4">
-                                    {{ log.user.name }}
+                                    {{ log.user?.name }}
                                 </td>
 
                                 <td class="p-4">
@@ -134,8 +134,6 @@ const links = ref({})
 
 async function loadLogs(page = 1) {
     const data = await getLogs(page, search.value)
-
-    console.log(data)
 
     logs.value = data.data
     pagination.value = data.meta

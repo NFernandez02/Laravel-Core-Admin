@@ -124,7 +124,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { createRole, deleteRole, getRoles, updateRole } from '../../services/roleManagementService.js'
-import EditUserModal from '../../components/admin/users/EditUserModal.vue'
 import { getAllPermissions } from '../../services/permissionManagementService.js'
 import CreateRoleModal from '../../components/admin/roles/CreateRoleModal.vue'
 import EditRoleModal from '../../components/admin/roles/EditRoleModal.vue'
@@ -223,14 +222,16 @@ async function handleEdit(roleData) {
     }
 }
 
-async function handleDelete(role) {
-
-    if (!selectedRole.value) return
+async function handleDelete() {
+    const roleId = selectedRole.value?.id
+    if (!roleId) return
 
     deletingRole.value = true
 
     try {
-        await deleteRole(role.id)
+        await deleteRole(roleId)
+        selectedRole.value = null
+        showDeleteModal.value = false
         loading.value = true
         await loadRoles(pagination.value.current_page)
     } catch (err) {

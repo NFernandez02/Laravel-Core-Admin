@@ -6,29 +6,22 @@ export async function getProfile() {
     return response.data
 }
 
-export async function updateProfile(profileData){
+export async function updateProfile(profileData) {
     const formData = new FormData()
 
+    formData.append('_method', 'PUT')
     formData.append('name', profileData.name)
     formData.append('email', profileData.email)
 
-    if(profileData.bio){
+    if (profileData.bio) {
         formData.append('bio', profileData.bio)
     }
-    if(profileData.avatar){
+
+    if (profileData.avatar instanceof File) {
         formData.append('avatar', profileData.avatar)
     }
 
-    const response = await api.post('/profile', formData,
-        {
-            headers: {
-                'Content-Type': 'multipart/form-data'
-            },
-            params: {
-                _method: 'PUT'
-            }
-        }
-    )
+    const response = await api.post('/profile', formData)
 
     return response.data
 }
