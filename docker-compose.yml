@@ -51,7 +51,7 @@ services:
 
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: laravel_core_admin
+      MYSQL_DATABASE: laravel_saas_admin_kit
     
     ports:
       - "3306:3306"

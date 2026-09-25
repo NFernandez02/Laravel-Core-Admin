@@ -226,6 +226,58 @@ Success Response (200 OK)
     "message": "Password changed successfully."
 }
 ```
+
+### Setup 2FA
+
+POST /profile/two-factor/setup
+
+Success Response (200 OK)
+```json
+{
+    "qr_code": "<svg ...>"
+}
+```
+
+### Confirm 2FA
+
+POST /profile/two-factor/confirm
+
+Request Fields
+
+| Field | Type   | Required |
+| ----- | ------ | -------- |
+| code  | string | Yes      |
+
+Success Response (200 OK)
+```json
+{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "avatar": "avatars/example.jpg",
+    "avatar_url": "https://example.com/storage/avatars/example.jpg",
+    "bio": "Software developer",
+    "two_factor_enabled": true,
+    "two_factor_setup_pending": false
+}
+```
+
+### Disable 2FA
+
+POST /profile/two-factor/disable
+
+Success Response (200 OK)
+```json
+{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "avatar": "avatars/example.jpg",
+    "avatar_url": "https://example.com/storage/avatars/example.jpg",
+    "bio": "Software developer",
+    "two_factor_enabled": false,
+    "two_factor_setup_pending": false
+}
+```
+
 ## Users
 
 ### Get Users (Paginated)
