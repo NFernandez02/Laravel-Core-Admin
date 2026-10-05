@@ -10,6 +10,23 @@ The project uses a Laravel API backend with a Vue-based frontend, while retainin
 
 ---
 
+## Why I Built This
+
+I built this project as a production-oriented SaaS administration platform to strengthen my experience with Laravel application architecture, authentication and authorization, API development, Vue, database design, background processing, Redis, and containerized deployment.
+
+Rather than building only a basic CRUD application, I wanted to explore how the different parts of a real administrative system fit together. This led me to implement role-based access control, granular permissions, audit logging, profile and avatar management, password management, two-factor authentication, API authentication with Sanctum, Redis-backed queues, scheduled tasks, and separate development and production Docker environments.
+
+The project also gave me practical experience debugging issues that only appeared in a production-like environment, including Docker volume permissions, file uploads, persistent database state, API authentication state, and Nginx/PHP-FPM integration.
+
+### Engineering Lessons
+
+- Production containers can expose filesystem permission problems that do not appear when running Artisan commands manually.
+- Persistent Docker volumes can preserve state across configuration changes and require deliberate data management.
+- Frontend API configuration needs to account for both local development and production routing.
+- Authentication issues can sometimes originate from stale client-side state rather than the authentication implementation itself.
+- Debugging the actual HTTP request and response is often more useful than testing the underlying service in isolation.
+- Production deployment requires considering the interaction between the application, database, cache, queues, scheduler, filesystem, and reverse proxy rather than treating them as isolated components.
+
 ## Features
 
 ### Authentication & Security
